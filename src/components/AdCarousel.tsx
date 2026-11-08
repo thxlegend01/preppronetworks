@@ -9,12 +9,14 @@ import adApps from "@/assets/ad-apps.jpg";
 import adPrepChat from "@/assets/ad-prepchat.jpg";
 import adWhatsApp from "@/assets/ad-whatsapp.jpg";
 import adPrepPw from "@/assets/ad-preppro-pw.jpg";
+import { isPrepJeeLive, PREPJEE_URL } from "@/lib/prepJeeLaunch";
 
 const SLIDE_MS = 5000;
 const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7Q3lrF1YlUHIHepd3V";
 const PREPBOOKS_URL = "https://prepbooks.lovable.app/";
 /** 23 Aug 2026, 21:00 IST = 15:30 UTC */
 const PREPBOOKS_LAUNCH = Date.UTC(2026, 7, 23, 15, 30, 0);
+const prepJeeLive = isPrepJeeLive();
 
 type Ad = {
   id: string;
@@ -75,13 +77,14 @@ const AdCarousel = () => {
       },
       {
         id: "prepjee",
-        tag: "PYQ MASTERY",
+        tag: prepJeeLive ? "LIVE NOW" : "AWAITING LAUNCH",
         title: "PrepJee — solve PYQs like a topper",
         subtitle: "Chapter-wise JEE previous year questions with instant practice.",
-        cta: "Open PrepJee",
+        cta: prepJeeLive ? "Open PrepJee" : "Opens after launch is announced",
         image: adPrepJee,
         accent: "from-red-600/70 via-orange-500/35 to-transparent",
-        href: "https://prepjee.lovable.app",
+        href: prepJeeLive ? PREPJEE_URL : undefined,
+        countdown: !prepJeeLive,
       },
       {
         id: "apps",

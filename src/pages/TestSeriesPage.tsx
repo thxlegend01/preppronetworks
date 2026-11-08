@@ -23,6 +23,7 @@ import mathangoLogo from "@/assets/mathango-logo.png";
 import pwLogoNew from "@/assets/pw-logo-new.jpg";
 import revisionCourseLogo from "@/assets/revision-course-logo.jpg";
 import votsLogo from "@/assets/vots-logo.png";
+import { isPrepJeeLive, PREPJEE_URL } from "@/lib/prepJeeLaunch";
 
 const logoMap: Record<string, string> = {
   "pw-test-series": pwLogoNew,
@@ -36,6 +37,7 @@ const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7Q3lrF1YlUHIHepd3V";
 const TELEGRAM_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
 
 const TestSeriesPage = () => {
+  const prepJeeLive = isPrepJeeLive();
   const navigate = useNavigate();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { addToRecentlyViewed } = useRecentlyViewed();
@@ -122,7 +124,8 @@ const TestSeriesPage = () => {
 
           {/* PrepJee big promo banner — above test cards */}
           <motion.a
-            href="https://prepjee.lovable.app"
+            href={prepJeeLive ? PREPJEE_URL : undefined}
+            aria-disabled={!prepJeeLive}
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 12 }}
@@ -146,20 +149,20 @@ const TestSeriesPage = () => {
               <div className="flex-1 min-w-0">
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 backdrop-blur text-[10px] font-black tracking-[0.12em] uppercase ring-1 ring-white/30 mb-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  NEW PLATFORM • FREE
+                  {prepJeeLive ? "LIVE NOW • FREE" : "AWAITING LAUNCH • FREE"}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight drop-shadow-sm">
                   PrepJee
                 </h3>
                 <p className="text-xs sm:text-sm text-white/90 leading-snug mt-0.5">
-                  Free PYQs, Mathango &amp; other test series — <span className="font-bold underline underline-offset-2">prepjee.lovable.app</span>
+                  Free PYQs, Mathango &amp; other test series — <span className="font-bold underline underline-offset-2">prepjeetests.vercel.app</span>
                 </p>
               </div>
               <div className="shrink-0 hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-orange-700 text-xs font-black shadow-md">
-                Open <ExternalLink className="w-3.5 h-3.5" />
+                {prepJeeLive ? "Open" : "Not launched"} <ExternalLink className="w-3.5 h-3.5" />
               </div>
               <div className="sm:hidden shrink-0 w-9 h-9 rounded-full bg-white flex items-center justify-center text-orange-700 shadow">
-                <ExternalLink className="w-4 h-4" strokeWidth={2.6} />
+                {prepJeeLive ? <ExternalLink className="w-4 h-4" strokeWidth={2.6} /> : <Sparkles className="w-4 h-4" strokeWidth={2.6} />}
               </div>
             </div>
           </motion.a>

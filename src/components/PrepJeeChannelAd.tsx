@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
-import { BadgeCheck, Send, Share2, Forward } from "lucide-react";
+import { BadgeCheck, Send, Share2, Forward, Lock, ExternalLink } from "lucide-react";
 import adPrepJee from "@/assets/ad-prepjee.jpg";
-
-const CHANNEL_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
+import { isPrepJeeLive, PREPJEE_URL } from "@/lib/prepJeeLaunch";
 
 const PROBLEMS: { bad: string; good: string }[] = [
   { bad: "PYQs scattered everywhere, no proper chapter-wise?", good: "JEE Mains + Advanced + Chapter-wise PYQs" },
@@ -44,19 +43,19 @@ const PREMIUM_EXTRA = [
  * exact message that goes out on Telegram.
  */
 const PrepJeeChannelAd = () => {
+  const prepJeeLive = isPrepJeeLive();
   return (
     <section className="py-4 relative z-20">
       <div className="container mx-auto px-4 max-w-xl">
         <motion.a
-          href={CHANNEL_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={prepJeeLive ? PREPJEE_URL : undefined}
+          aria-disabled={!prepJeeLive}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           whileTap={{ scale: 0.985 }}
           className="group relative block overflow-hidden rounded-3xl ring-1 ring-primary/30 shadow-[0_25px_70px_-20px_hsl(var(--primary)/0.55)]"
-          aria-label="PrepJee Jan 2027 Pass is free — join the Telegram channel to access"
+          aria-label={prepJeeLive ? "Open PrepJee Jan 2027 Pass" : "PrepJee access waits for the launch announcement"}
         >
           {/* Ambient glow */}
           <div className="absolute inset-0 bg-gradient-to-br from-background via-card to-background" />
@@ -134,7 +133,11 @@ const PrepJeeChannelAd = () => {
               </div>
 
               <p className="mt-3 text-[11px] sm:text-xs font-bold">
-                🔓 To Access, just <span className="text-primary">Join our Telegram Channel</span> 👇
+                {prepJeeLive ? (
+                  <>🔓 PrepJee is live — open the <span className="text-primary">Jan 2027 Pass</span> below 👇</>
+                ) : (
+                  <>🔒 PrepJee access will open here after the launch is announced.</>
+                )}
               </p>
 
               {/* Reactions + forward, Telegram style */}
@@ -152,9 +155,9 @@ const PrepJeeChannelAd = () => {
             </div>
 
             {/* CTA */}
-            <div className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-4 h-11 text-xs font-black text-primary-foreground shadow-lg transition-transform group-hover:scale-[1.02]">
-              <Send className="h-4 w-4" />
-              Join Telegram Channel — Access FREE
+            <div className={`mt-3 flex items-center justify-center gap-2 rounded-full px-4 h-11 text-xs font-black shadow-lg ${prepJeeLive ? "bg-primary text-primary-foreground" : "border border-border bg-muted text-muted-foreground"}`}>
+              {prepJeeLive ? <ExternalLink className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+              {prepJeeLive ? "Open PrepJee Jan 2027 Pass" : "Waiting for launch announcement"}
             </div>
           </div>
         </motion.a>
