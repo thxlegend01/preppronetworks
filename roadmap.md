@@ -1,5 +1,11 @@
 # Current work
 
+## PrepJee comeback countdown
+- [ ] Add a homepage countdown to December 2, 2026 at 8:00 PM IST, showing hours, minutes, and seconds.
+- [ ] Feature the supplied PrepJee CBT screenshots beside the comeback announcement.
+- [ ] Keep the PrepJee website address hidden and inaccessible before an explicit launch announcement.
+- [ ] Ensure countdown expiry never unlocks PrepJee; run timing tests and verify the homepage.
+
 ## Diwali greeting and PrepJee launch
 - [x] Add an animated Diwali greeting visible November 8, 2026, 12 AM–12 PM IST.
 - [x] Change all PrepJee promotion destinations to https://prepjeetests.vercel.app/ and replace the pass Telegram CTA.

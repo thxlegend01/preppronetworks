@@ -2,8 +2,10 @@ import { describe, expect, test } from "bun:test";
 import {
   DIWALI_GREETING_END,
   DIWALI_GREETING_START,
+  getPrepJeeCountdown,
   isDiwaliGreetingActive,
   isPrepJeeLive,
+  PREPJEE_COMEBACK_AT,
   PREPJEE_MANUALLY_LAUNCHED,
   PREPJEE_URL,
 } from "../src/lib/prepJeeLaunch";
@@ -31,5 +33,31 @@ describe("PrepJee manual launch gate", () => {
     expect(isPrepJeeLive()).toBe(false);
     expect(isPrepJeeLive(false)).toBe(false);
     expect(isPrepJeeLive(true)).toBe(true);
+  });
+});
+
+describe("PrepJee comeback countdown", () => {
+  test("targets December 2, 2026 at 8:00 PM IST", () => {
+    expect(PREPJEE_COMEBACK_AT).toBe(Date.UTC(2026, 11, 2, 14, 30, 0));
+  });
+
+  test("shows hours, minutes, and seconds until the target", () => {
+    const now = PREPJEE_COMEBACK_AT - (2 * 60 * 60 + 3 * 60 + 4) * 1000;
+    expect(getPrepJeeCountdown(now)).toEqual({
+      hours: 2,
+      minutes: 3,
+      seconds: 4,
+      isComplete: false,
+    });
+  });
+
+  test("reaches zero without automatically unlocking PrepJee", () => {
+    expect(getPrepJeeCountdown(PREPJEE_COMEBACK_AT)).toEqual({
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      isComplete: true,
+    });
+    expect(isPrepJeeLive()).toBe(false);
   });
 });

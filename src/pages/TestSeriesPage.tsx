@@ -155,7 +155,7 @@ const TestSeriesPage = () => {
                   PrepJee
                 </h3>
                 <p className="text-xs sm:text-sm text-white/90 leading-snug mt-0.5">
-                  Free PYQs, Mathango &amp; other test series — <span className="font-bold underline underline-offset-2">prepjeetests.vercel.app</span>
+                  Full-syllabus CBT practice and JEE test prep are coming back.
                 </p>
               </div>
               <div className="shrink-0 hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-orange-700 text-xs font-black shadow-md">

@@ -41,7 +41,7 @@ const PrepJeePromo = () => {
                     </span>
                     <Sparkles className="w-3.5 h-3.5 text-yellow-200" />
                     <span className="text-xs sm:text-sm font-semibold opacity-95">
-                      Best for solving PYQs • prepjeetests.vercel.app
+                      Full-syllabus CBT practice is on the way
                     </span>
                     <span className="text-white/60">•</span>
                   </div>

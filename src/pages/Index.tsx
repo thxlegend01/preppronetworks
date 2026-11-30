@@ -9,6 +9,7 @@ import CommunityOwnerStrips from "@/components/CommunityOwnerStrips";
 
 import AdCarousel from "@/components/AdCarousel";
 import PrepJeeChannelAd from "@/components/PrepJeeChannelAd";
+import PrepJeeComebackCountdown from "@/components/PrepJeeComebackCountdown";
 import DiwaliWishBanner from "@/components/DiwaliWishBanner";
 import PartnerMarquee from "@/components/PartnerMarquee";
 import WhyPrepProHub from "@/components/WhyPrepProHub";
@@ -36,6 +37,7 @@ const Index = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <Hero />
+        <PrepJeeComebackCountdown />
         <DiwaliWishBanner />
         <AdCarousel />
         <PrepJeeChannelAd />
