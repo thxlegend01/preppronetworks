@@ -1,10 +1,10 @@
 # Current work
 
-## PrepJee comeback countdown
-- [ ] Add a homepage countdown to December 2, 2026 at 8:00 PM IST, showing hours, minutes, and seconds.
-- [ ] Feature the supplied PrepJee CBT screenshots beside the comeback announcement.
-- [ ] Keep the PrepJee website address hidden and inaccessible before an explicit launch announcement.
-- [ ] Ensure countdown expiry never unlocks PrepJee; run timing tests and verify the homepage.
+## PrepJee comeback — now live
+- [ ] Update every PrepJee destination to the live site and make the launch gate reflect the owner’s announcement.
+- [ ] Replace the expired countdown with a live PrepJee homepage entry while retaining the supplied CBT screenshots.
+- [ ] Redesign Telegram join prompts around clear channel value; do not invent member counts or social proof.
+- [ ] Run focused PrepJee tests and verify the live links and Telegram invitation on mobile.
 
 ## Diwali greeting and PrepJee launch
 - [x] Add an animated Diwali greeting visible November 8, 2026, 12 AM–12 PM IST.

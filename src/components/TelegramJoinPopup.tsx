@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Send, X, CheckCircle2, Users } from "lucide-react";
+import { ArrowUpRight, Check, Send, Sparkles, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const TELEGRAM_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
 
@@ -55,67 +56,74 @@ const TelegramJoinPopup = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
           onClick={close}
         >
           <motion.div
-            initial={{ scale: 0.85, y: 30, opacity: 0 }}
+            initial={{ scale: 0.96, y: 18, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.9, y: 20, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 22 }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm rounded-3xl border border-sky-500/40 bg-gradient-to-br from-sky-50 via-white to-blue-50 dark:from-sky-950/95 dark:via-background dark:to-blue-950/90 p-6 shadow-2xl shadow-sky-500/30 overflow-hidden"
+            exit={{ scale: 0.98, y: 12, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="telegram-join-title"
+            className="relative w-full max-w-sm overflow-hidden rounded-xl border border-primary/25 bg-card text-card-foreground shadow-2xl"
           >
-            {/* glow */}
-            <div className="absolute -top-16 -right-16 w-48 h-48 bg-sky-500/25 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400" />
+            <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary" />
+            <div className="p-5 sm:p-6">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={close}
+                aria-label="Close Telegram invitation"
+                className="absolute right-3 top-4 h-8 w-8"
+              >
+                <X className="h-4 w-4" />
+              </Button>
 
-            <button
-              onClick={close}
-              aria-label="Close"
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-muted/60 hover:bg-muted flex items-center justify-center text-muted-foreground transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="flex flex-col items-center text-center">
-              <div className="relative mb-4">
-                <div className="absolute -inset-3 bg-sky-500/30 blur-2xl rounded-full" />
-                <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/40 ring-2 ring-white/40">
-                  <Send className="w-8 h-8 text-white" strokeWidth={2.4} />
+              <div className="mb-4 flex items-center gap-3 pr-9">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md">
+                  <Send className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-primary">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" /> Free prep updates
+                  </span>
+                  <p className="text-xs font-semibold text-muted-foreground">PrepPro Network · Telegram</p>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-500/15 px-2.5 py-1 rounded-full mb-3">
-                <Users className="w-3 h-3" /> Free Updates
-              </span>
-
-              <h3 className="text-xl font-black text-foreground leading-tight mb-1.5">
-                Join PrepPro Network on Telegram
+              <h3 id="telegram-join-title" className="text-xl font-black leading-tight sm:text-2xl">
+                {section ? `Get ${section} updates first.` : "Get the next prep drop first."}
               </h3>
-              <p className="text-sm text-muted-foreground leading-snug mb-6">
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {section
-                  ? `Get instant ${section} updates, new links & alerts — straight to your Telegram.`
-                  : "New apps, test series, study material & instant alerts — never miss an update."}
+                  ? `Fresh ${section.toLowerCase()} updates, free study drops and PrepJee news—straight to Telegram.`
+                  : "Free test alerts, fresh study material and PrepJee news—all in one channel."}
               </p>
 
-              <div className="w-full space-y-2.5">
-                <motion.button
-                  whileTap={{ scale: 0.97 }}
-                  onClick={join}
-                  className="w-full flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-sky-500/40 hover:shadow-sky-500/60 transition-shadow"
-                >
-                  <Send className="w-4 h-4" strokeWidth={2.6} />
-                  Join Now
-                </motion.button>
-                <motion.button
-                  whileTap={{ scale: 0.97 }}
-                  onClick={close}
-                  className="w-full flex items-center justify-center gap-2 rounded-full border border-border/60 bg-muted/40 px-5 py-3 text-sm font-semibold text-muted-foreground hover:bg-muted/70 transition-colors"
-                >
-                  <CheckCircle2 className="w-4 h-4" />
-                  Already Joined (Continue)
-                </motion.button>
+              <ul className="my-5 grid gap-2 text-xs font-semibold text-foreground/90">
+                {["New tests and free resources", "PrepJee and launch updates", "No cost to join"].map((benefit) => (
+                  <li key={benefit} className="flex items-center gap-2">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/15 text-primary">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="grid gap-2.5">
+                <Button type="button" size="lg" onClick={join} className="w-full gap-2">
+                  <Send aria-hidden="true" />
+                  Join the free channel
+                  <ArrowUpRight aria-hidden="true" />
+                </Button>
+                <Button type="button" variant="outline" onClick={close} className="w-full">
+                  Maybe later
+                </Button>
               </div>
             </div>
           </motion.div>

@@ -155,7 +155,7 @@ const TestSeriesPage = () => {
                   PrepJee
                 </h3>
                 <p className="text-xs sm:text-sm text-white/90 leading-snug mt-0.5">
-                  Full-syllabus CBT practice and JEE test prep are coming back.
+                  PrepJee is back with full-syllabus CBT practice for JEE Main Jan 2027.
                 </p>
               </div>
               <div className="shrink-0 hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-orange-700 text-xs font-black shadow-md">

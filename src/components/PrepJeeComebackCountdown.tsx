@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Clock3, Flame } from "lucide-react";
+import { ArrowUpRight, Flame } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import qftTestScreenshot from "@/assets/prepjee-cbt-test-qft1.jpg.asset.json";
 import physicsQuestionScreenshot from "@/assets/prepjee-cbt-physics-question.jpg.asset.json";
 import instructionsScreenshot from "@/assets/prepjee-cbt-instructions.jpg.asset.json";
-import { getPrepJeeCountdown } from "@/lib/prepJeeLaunch";
+import { PREPJEE_URL } from "@/lib/prepJeeLaunch";
 
 const SCREENSHOTS = [
   {
@@ -27,23 +27,8 @@ const SCREENSHOTS = [
   },
 ];
 
-const padTime = (value: number) => String(value).padStart(2, "0");
-
-const PrepJeeComebackCountdown = () => {
-  const [now, setNow] = useState(() => Date.now());
+const PrepJeeLiveShowcase = () => {
   const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const countdown = getPrepJeeCountdown(now);
-  const timeParts = [
-    { label: "Hours", value: padTime(countdown.hours) },
-    { label: "Minutes", value: padTime(countdown.minutes) },
-    { label: "Seconds", value: padTime(countdown.seconds) },
-  ];
 
   return (
     <motion.section
@@ -59,56 +44,53 @@ const PrepJeeComebackCountdown = () => {
         <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-xs font-black uppercase text-primary">
-              <Flame className="h-4 w-4" aria-hidden="true" />
-              The comeback is on
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+              </span>
+              PrepJee is live
             </div>
             <h2 id="prepjee-comeback-title" className="text-4xl font-black leading-[0.98] sm:text-5xl">
               <span className="block text-primary">PrepJee</span>
-              <span className="block">is coming back.</span>
+              <span className="block">is back.</span>
             </h2>
             <p className="mt-3 max-w-xl text-sm font-medium text-muted-foreground sm:text-base">
-              A fresh wave of full-syllabus CBT practice is almost here. Get ready to take on the next attempt.
+              The JEE Main Jan 2027 practice experience is live again. Get back to full-syllabus CBT practice and take on your next mock.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold uppercase text-foreground/85 sm:text-xs">
-              <span className="rounded-md border border-border/70 bg-card/75 px-2.5 py-1.5">JEE Main CBT</span>
-              <span className="rounded-md border border-border/70 bg-card/75 px-2.5 py-1.5">75 questions</span>
-              <span className="rounded-md border border-border/70 bg-card/75 px-2.5 py-1.5">300 marks</span>
-            </div>
           </div>
 
           <div className="lg:justify-self-end">
-            <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase text-muted-foreground sm:text-sm">
-              <Clock3 className="h-4 w-4 text-primary" aria-hidden="true" />
-              December 2 · 8:00 PM IST
-            </div>
-            <div
-              role="timer"
-              aria-live="off"
-              aria-label="Countdown to December 2, 2026 at 8:00 PM India Standard Time"
-              className="grid grid-cols-3 gap-2.5 sm:gap-3"
-            >
-              {timeParts.map((part) => (
-                <div key={part.label} className="flex min-w-0 flex-col items-center justify-center rounded-lg border border-primary/25 bg-card/85 px-3 py-3.5 shadow-lg shadow-primary/5 sm:min-w-[112px] sm:px-5 sm:py-4">
-                  <span className="font-mono text-3xl font-black tabular-nums text-foreground sm:text-4xl">{part.value}</span>
-                  <span className="mt-1 text-[10px] font-black uppercase text-muted-foreground sm:text-xs">{part.label}</span>
+            <div className="mb-3 grid grid-cols-3 gap-2.5 sm:gap-3">
+              {[
+                { value: "75", label: "Questions" },
+                { value: "300", label: "Marks" },
+                { value: "CBT", label: "Full syllabus" },
+              ].map((item) => (
+                <div key={item.label} className="flex min-w-0 flex-col items-center justify-center rounded-lg border border-primary/25 bg-card/85 px-2 py-3.5 shadow-lg shadow-primary/5 sm:min-w-[104px] sm:px-4 sm:py-4">
+                  <span className="font-mono text-2xl font-black tabular-nums text-foreground sm:text-3xl">{item.value}</span>
+                  <span className="mt-1 text-[9px] font-black uppercase text-muted-foreground sm:text-[10px]">{item.label}</span>
                 </div>
               ))}
             </div>
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-muted-foreground lg:text-right">
-              {countdown.isComplete
-                ? "The countdown has ended. PrepJee stays locked until its official launch announcement."
-                : "The timer is a preview only—PrepJee opens after its official launch announcement."}
-            </p>
+            <Button asChild size="lg" className="w-full gap-2 sm:w-auto">
+              <a href={PREPJEE_URL} target="_blank" rel="noopener noreferrer">
+                Open PrepJee now
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+            <p className="mt-2 text-xs font-semibold text-muted-foreground lg:text-right">Live now · free access</p>
           </div>
         </div>
 
         <div className="mt-7 border-t border-border/60 pt-5 sm:mt-8 sm:pt-6">
           <div className="mb-3 flex items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black uppercase text-primary">A first look</p>
-              <h3 className="mt-1 text-lg font-black sm:text-xl">The PrepJee CBT experience</h3>
+              <p className="text-[10px] font-black uppercase text-primary">Inside PrepJee</p>
+              <h3 className="mt-1 text-lg font-black sm:text-xl">The CBT experience</h3>
             </div>
-            <p className="hidden text-xs font-semibold text-muted-foreground sm:block">Full-syllabus · timed · exam-style</p>
+            <p className="hidden items-center gap-1 text-xs font-semibold text-muted-foreground sm:flex">
+              <Flame className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> Full-syllabus · timed · exam-style
+            </p>
           </div>
           <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0">
             {SCREENSHOTS.map((screenshot) => (
@@ -135,4 +117,4 @@ const PrepJeeComebackCountdown = () => {
   );
 };
 
-export default PrepJeeComebackCountdown;
+export default PrepJeeLiveShowcase;
