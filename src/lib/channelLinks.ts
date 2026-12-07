@@ -1,0 +1,1 @@
+export const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb8msr48KMqfbSIox12Z";

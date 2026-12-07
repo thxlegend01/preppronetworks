@@ -1,5 +1,10 @@
 # Current work
 
+## WhatsApp Channel campaign — Dec 7, 2026
+- [ ] Use the new WhatsApp channel link across existing channel promotions and resource actions.
+- [ ] Make WhatsApp the homepage’s primary channel promotion with a bold green treatment.
+- [ ] Replace the global join prompt with the WhatsApp invitation and verify on mobile.
+
 ## PrepJee comeback — now live
 - [ ] Update every PrepJee destination to the live site and make the launch gate reflect the owner’s announcement.
 - [ ] Replace the expired countdown with a live PrepJee homepage entry while retaining the supplied CBT screenshots.
