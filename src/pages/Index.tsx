@@ -8,6 +8,7 @@ import GlobalSearch from "@/components/GlobalSearch";
 import CommunityOwnerStrips from "@/components/CommunityOwnerStrips";
 
 import AdCarousel from "@/components/AdCarousel";
+import WhatsAppChannelSpotlight from "@/components/WhatsAppChannelSpotlight";
 import PrepJeeChannelAd from "@/components/PrepJeeChannelAd";
 import PrepJeeLiveShowcase from "@/components/PrepJeeComebackCountdown";
 import DiwaliWishBanner from "@/components/DiwaliWishBanner";
@@ -37,6 +38,7 @@ const Index = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <Hero />
+        <WhatsAppChannelSpotlight />
         <PrepJeeLiveShowcase />
         <DiwaliWishBanner />
         <AdCarousel />

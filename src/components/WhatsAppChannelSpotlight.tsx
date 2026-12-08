@@ -12,17 +12,17 @@ const WhatsAppChannelSpotlight = () => (
         </div>
         <div className="min-w-0 flex-1">
           <p className="whatsapp-doom-kicker mb-1 flex items-center gap-1.5 text-[10px] font-black uppercase">
-            <Zap className="h-3 w-3" aria-hidden="true" /> PrepPro Network · New WhatsApp Channel
+            <Zap className="h-3 w-3" aria-hidden="true" /> Official WhatsApp Channel · Free to join
           </p>
-          <h2 className="text-lg font-black leading-tight sm:text-xl">Never miss a PrepPro drop.</h2>
+          <h2 className="text-lg font-black leading-tight sm:text-xl">PrepPro drops, straight to WhatsApp.</h2>
           <p className="whatsapp-doom-copy mt-1 text-xs leading-relaxed sm:text-sm">
-            Follow for PrepJee news, free study resources and PrepPro updates.
+            Get PrepJee news, test alerts, free study resources and portal updates.
           </p>
         </div>
         <Button asChild size="lg" className="whatsapp-doom-cta h-11 w-full shrink-0 gap-2 rounded-full px-5 font-extrabold sm:w-auto">
           <a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
             <MessageCircleMore className="h-4 w-4" aria-hidden="true" />
-            Join WhatsApp
+            Join free
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </Button>

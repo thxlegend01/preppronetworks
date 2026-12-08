@@ -10,9 +10,9 @@ import adPrepChat from "@/assets/ad-prepchat.jpg";
 import adWhatsApp from "@/assets/ad-whatsapp.jpg";
 import adPrepPw from "@/assets/ad-preppro-pw.jpg";
 import { isPrepJeeLive, PREPJEE_URL } from "@/lib/prepJeeLaunch";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/channelLinks";
 
 const SLIDE_MS = 5000;
-const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7Q3lrF1YlUHIHepd3V";
 const PREPBOOKS_URL = "https://prepbooks.lovable.app/";
 /** 23 Aug 2026, 21:00 IST = 15:30 UTC */
 const PREPBOOKS_LAUNCH = Date.UTC(2026, 7, 23, 15, 30, 0);
@@ -52,6 +52,16 @@ const AdCarousel = () => {
 
   const ads: Ad[] = useMemo(
     () => [
+      {
+        id: "whatsapp",
+        tag: "FREE UPDATES · JOIN NOW",
+        title: "Join PrepPro on WhatsApp",
+        subtitle: "PrepJee news, test alerts, free study resources and portal updates — straight to your phone.",
+        cta: "Join the channel",
+        image: adWhatsApp,
+        accent: "from-green-600/70 via-emerald-500/35 to-transparent",
+        href: WHATSAPP_CHANNEL_URL,
+      },
       {
         id: "prepbooks",
         tag: launched ? "LIVE NOW" : "LAUNCHING TODAY 9:00 PM",
@@ -114,7 +124,7 @@ const AdCarousel = () => {
         cta: "Join Free",
         image: adWhatsApp,
         accent: "from-green-600/70 via-emerald-500/35 to-transparent",
-        href: WHATSAPP_LINK,
+        href: WHATSAPP_CHANNEL_URL,
       },
       {
         id: "material",

@@ -24,6 +24,7 @@ import pwLogoNew from "@/assets/pw-logo-new.jpg";
 import revisionCourseLogo from "@/assets/revision-course-logo.jpg";
 import votsLogo from "@/assets/vots-logo.png";
 import { isPrepJeeLive, PREPJEE_URL } from "@/lib/prepJeeLaunch";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/channelLinks";
 
 const logoMap: Record<string, string> = {
   "pw-test-series": pwLogoNew,
@@ -33,7 +34,6 @@ const logoMap: Record<string, string> = {
   "vots-test": votsLogo,
 };
 
-const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7Q3lrF1YlUHIHepd3V";
 const TELEGRAM_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
 
 const TestSeriesPage = () => {
@@ -168,7 +168,7 @@ const TestSeriesPage = () => {
           </motion.a>
 
           <div className="mt-6 space-y-3">
-            <WhatsAppChannelBanner url={WHATSAPP_LINK} label="Test Series & PYQs" />
+            <WhatsAppChannelBanner url={WHATSAPP_CHANNEL_URL} label="Test Series & PYQs" />
             <TelegramChannelBanner url={TELEGRAM_LINK} label="Test Series & PYQs" />
           </div>
 
@@ -186,7 +186,7 @@ const TestSeriesPage = () => {
                     logo={logoMap[test.id]}
                     isFavorite={isFavorite(test.id)}
                     isComingSoon={test.externalUrl === "coming-soon"}
-                    whatsappUrl={WHATSAPP_LINK}
+                    whatsappUrl={WHATSAPP_CHANNEL_URL}
                     onToggleFavorite={() => toggleFavorite(test.id)}
                     onOpen={() => handleExplore(test.id, test.externalUrl, test.title)}
                   />

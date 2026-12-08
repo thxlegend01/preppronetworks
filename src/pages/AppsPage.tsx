@@ -20,6 +20,7 @@ import ResourceListRow from "@/components/ResourceListRow";
 import AppLaunchAnimation from "@/components/AppLaunchAnimation";
 import WhatsAppChannelBanner from "@/components/WhatsAppChannelBanner";
 import TelegramChannelBanner from "@/components/TelegramChannelBanner";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/channelLinks";
 import {
   Dialog,
   DialogContent,
@@ -62,7 +63,6 @@ const logoMap: Record<string, string> = {
   "iit-school-app": iitschoolLogo,
 };
 
-const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7Q3lrF1YlUHIHepd3V";
 const TELEGRAM_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
 
 const AppsPage = () => {
@@ -166,7 +166,7 @@ const AppsPage = () => {
           logo={logoMap[app.id]}
           isFavorite={isFavorite(app.id)}
           isComingSoon={isComingSoon}
-          whatsappUrl={WHATSAPP_LINK}
+          whatsappUrl={WHATSAPP_CHANNEL_URL}
           onToggleFavorite={() => toggleFavorite(app.id)}
           onOpen={() => handleStudyNow(app.id, app.externalUrl, app.title)}
         />
@@ -258,7 +258,7 @@ const AppsPage = () => {
           <SearchBar value={searchQuery} onChange={setSearchQuery} placeholder="Search apps..." />
 
           <div className="mt-6 space-y-3">
-            <WhatsAppChannelBanner url={WHATSAPP_LINK} label="Study Apps Updates" />
+            <WhatsAppChannelBanner url={WHATSAPP_CHANNEL_URL} label="Study Apps Updates" />
             <TelegramChannelBanner url={TELEGRAM_LINK} label="Study Apps Updates" />
           </div>
 

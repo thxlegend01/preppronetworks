@@ -5,9 +5,9 @@ import prepproLogo from "@/assets/preppro-logo.jpg";
 import WhatsAppChannelBanner from "@/components/WhatsAppChannelBanner";
 import TelegramChannelBanner from "@/components/TelegramChannelBanner";
 import { openTrustedUrl } from "@/lib/urlSafety";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/channelLinks";
 
 
-const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7Q3lrF1YlUHIHepd3V";
 const TELEGRAM_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
 
 const sections = [
@@ -198,7 +198,7 @@ const FolderCards = () => {
               </motion.button>
 
               {/* WhatsApp + Telegram strips directly below each card */}
-              <WhatsAppChannelBanner url={WHATSAPP_LINK} label={section.title} compact />
+              <WhatsAppChannelBanner url={WHATSAPP_CHANNEL_URL} label={section.title} compact />
               <TelegramChannelBanner url={TELEGRAM_LINK} label={section.title} compact />
             </div>
           ))}

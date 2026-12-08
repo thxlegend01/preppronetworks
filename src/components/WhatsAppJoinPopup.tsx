@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Send, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircleMore, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const TELEGRAM_LINK = "https://t.me/+Vaaty3NWsRIzOThl";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/channelLinks";
 
 const SECTION_LABELS: Record<string, string> = {
   "/apps": "Study Apps",
@@ -17,7 +16,7 @@ const SECTION_LABELS: Record<string, string> = {
   "/community": "Community",
 };
 
-const TelegramJoinPopup = () => {
+const WhatsAppJoinPopup = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
@@ -26,10 +25,9 @@ const TelegramJoinPopup = () => {
     const path = location.pathname;
     const isHome = path === "/" || path === "/index";
     const sectionLabel = SECTION_LABELS[path];
-
     if (!isHome && !sectionLabel) return;
 
-    const key = isHome ? "tg-popup-site" : `tg-popup-${path}`;
+    const key = isHome ? "whatsapp-popup-site" : `whatsapp-popup-${path}`;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
@@ -43,11 +41,6 @@ const TelegramJoinPopup = () => {
   }, [location.pathname]);
 
   const close = () => setOpen(false);
-
-  const join = () => {
-    window.open(TELEGRAM_LINK, "_blank", "noopener,noreferrer");
-    setOpen(false);
-  };
 
   return (
     <AnimatePresence>
@@ -67,47 +60,45 @@ const TelegramJoinPopup = () => {
             onClick={(event) => event.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="telegram-join-title"
-            className="relative w-full max-w-sm overflow-hidden rounded-xl border border-primary/25 bg-card text-card-foreground shadow-2xl"
+            aria-labelledby="whatsapp-join-title"
+            className="whatsapp-doom-surface relative w-full max-w-sm rounded-xl"
           >
-            <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary" />
-            <div className="p-5 sm:p-6">
+            <div className="whatsapp-doom-frame rounded-lg" aria-hidden="true" />
+            <div className="relative z-10 p-5 sm:p-6">
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
                 onClick={close}
-                aria-label="Close Telegram invitation"
+                aria-label="Close WhatsApp invitation"
                 className="absolute right-3 top-4 h-8 w-8"
               >
                 <X className="h-4 w-4" />
               </Button>
 
               <div className="mb-4 flex items-center gap-3 pr-9">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md">
-                  <Send className="h-5 w-5" aria-hidden="true" />
+                <span className="whatsapp-doom-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
+                  <MessageCircleMore className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-primary">
+                  <span className="whatsapp-doom-kicker inline-flex items-center gap-1 text-[10px] font-black uppercase">
                     <Sparkles className="h-3 w-3" aria-hidden="true" /> Free prep updates
                   </span>
-                  <p className="text-xs font-semibold text-muted-foreground">PrepPro Network · Telegram</p>
+                  <p className="whatsapp-doom-copy text-xs font-semibold">PrepPro Network · WhatsApp</p>
                 </div>
               </div>
 
-              <h3 id="telegram-join-title" className="text-xl font-black leading-tight sm:text-2xl">
-                {section ? `Get ${section} updates first.` : "Get the next prep drop first."}
+              <h3 id="whatsapp-join-title" className="text-xl font-black leading-tight sm:text-2xl">
+                {section ? `Get ${section} updates on WhatsApp.` : "Stay in the PrepPro loop."}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {section
-                  ? `Fresh ${section.toLowerCase()} updates, free study drops and PrepJee news—straight to Telegram.`
-                  : "Free test alerts, fresh study material and PrepJee news—all in one channel."}
+              <p className="whatsapp-doom-copy mt-2 text-sm leading-relaxed">
+                PrepJee news, test alerts, free study resources and new portal updates—straight from PrepPro Network.
               </p>
 
-              <ul className="my-5 grid gap-2 text-xs font-semibold text-foreground/90">
-                {["New tests and free resources", "PrepJee and launch updates", "No cost to join"].map((benefit) => (
+              <ul className="my-5 grid gap-2 text-xs font-semibold">
+                {["New tests and free resources", "PrepJee and portal updates", "Free to join"].map((benefit) => (
                   <li key={benefit} className="flex items-center gap-2">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/15 text-primary">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[hsl(var(--whatsapp-neon)/0.15)] text-[hsl(var(--whatsapp-neon))]">
                       <Check className="h-3 w-3" aria-hidden="true" />
                     </span>
                     {benefit}
@@ -116,10 +107,12 @@ const TelegramJoinPopup = () => {
               </ul>
 
               <div className="grid gap-2.5">
-                <Button type="button" size="lg" onClick={join} className="w-full gap-2">
-                  <Send aria-hidden="true" />
-                  Join the free channel
-                  <ArrowUpRight aria-hidden="true" />
+                <Button asChild size="lg" className="whatsapp-doom-cta w-full gap-2 rounded-lg font-extrabold">
+                  <a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noopener noreferrer" onClick={close}>
+                    <MessageCircleMore aria-hidden="true" />
+                    Join the WhatsApp channel
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
                 </Button>
                 <Button type="button" variant="outline" onClick={close} className="w-full">
                   Maybe later
@@ -133,4 +126,4 @@ const TelegramJoinPopup = () => {
   );
 };
 
-export default TelegramJoinPopup;
+export default WhatsAppJoinPopup;

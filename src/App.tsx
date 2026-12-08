@@ -14,7 +14,7 @@ import SplashScreen from "@/components/SplashScreen";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import IndependenceDayTheme from "@/components/IndependenceDayTheme";
 import RakshaBandhanTheme from "@/components/RakshaBandhanTheme";
-import TelegramJoinPopup from "@/components/TelegramJoinPopup";
+import WhatsAppJoinPopup from "@/components/WhatsAppJoinPopup";
 import { AnimatePresence } from "framer-motion";
 import { Loader2 } from "lucide-react";
 
@@ -99,7 +99,7 @@ const App = () => {
                   <IndependenceDayTheme />
                   <RakshaBandhanTheme />
                   <BrowserRouter>
-                    <TelegramJoinPopup />
+                    <WhatsAppJoinPopup />
                     <SmoothScrollProvider>
                     <Suspense fallback={<PageLoader />}>
                       <AnimatePresence mode="wait">
